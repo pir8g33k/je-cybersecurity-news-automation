@@ -1,4 +1,4 @@
-name: Cybersecurity news drafts and graphics
+name: JE cybersecurity news drafts
 on:
   workflow_dispatch:
   schedule:
@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 jobs:
-  draft:
+  generate:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -23,6 +23,8 @@ jobs:
           WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           TEAMS_WORKFLOW_URL: ${{ secrets.TEAMS_WORKFLOW_URL }}
-          SENDGRID_API_KEY: ${{ secrets.SENDGRID_API_KEY }}
+          MS_TENANT_ID: ${{ secrets.MS_TENANT_ID }}
+          MS_CLIENT_ID: ${{ secrets.MS_CLIENT_ID }}
+          MS_CLIENT_SECRET: ${{ secrets.MS_CLIENT_SECRET }}
+          OUTLOOK_SENDER: ${{ secrets.OUTLOOK_SENDER }}
           ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
-          ALERT_EMAIL_FROM: ${{ secrets.ALERT_EMAIL_FROM }}
